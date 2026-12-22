@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef2f7; margin: 0; padding: 20px; }
+        .container { max-width: 1100px; margin: auto; }
+        h2 { color: #1e3a5f; text-align: center; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin: 20px 0; }
+        .card { background: white; padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .card h3 { margin: 0; font-size: 28px; color: #1e3a5f; }
+        .card p { margin: 8px 0 0; color: #666; font-weight: bold; }
+        .chart-box { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 20px; }
+        .chart-box h3 { color: #1e3a5f; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; }
+        th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; }
+        th { background: #1e3a5f; color: white; }
+        .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+        .btn { background: #1e3a5f; color: white; padding: 10px 16px; border-radius: 6px; text-decoration: none; }
+        .btn.green { background: #198754; }
+        .btn.orange { background: #fd7e14; }
+        .back-link { display: inline-block; margin-top: 10px; color: #1e3a5f; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Placement Dashboard</h2>
+
+        <div class="cards">
+            <div class="card"><h3>{{ total_students }}</h3><p>Total Students</p></div>
+            <div class="card"><h3>{{ total_companies }}</h3><p>Total Companies</p></div>
+            <div class="card"><h3>{{ total_applications }}</h3><p>Total Applications</p></div>
+            <div class="card"><h3>{{ total_selected }}</h3><p>Selected</p></div>
+            <div class="card"><h3>{{ total_interview }}</h3><p>Interview</p></div>
+            <div class="card"><h3>{{ total_shortlisted }}</h3><p>Shortlisted</p></div>
+            <div class="card"><h3>{{ verified_students }}</h3><p>Verified Students</p></div>
+        </div>
+
+        <div class="btn-row">
+            <a class="btn green" href="/selected-students/">Selected Students List</a>
+            <a class="btn orange" href="/export-csv/">Download CSV Report</a>
+            <a class="btn" href="/college-home/">College Home</a>
+        </div>
+
+        <div class="chart-box">
+            <h3>Applications by Status</h3>
+            <canvas id="statusChart" height="120"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h3>Companies by Category</h3>
+            <canvas id="categoryChart" height="120"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h3>Top Companies (Most Applications)</h3>
+            <table>
+                <tr><th>Company</th><th>Job Role</th><th>Category</th><th>Total Applications</th></tr>
+                {% for c in top_companies %}
+                <tr>
+                    <td>{{ c.company_name }}</td>
+                    <td>{{ c.job_role }}</td>
+                    <td>{{ c.category }}</td>
+                    <td>{{ c.total_apps }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">No company data yet.</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <a class="back-link" href="/college-home/">Back to College Home</a>
+    </div>
+
+    <script>
+        // Status Chart Data
+        const statusLabels = [
+            {% for item in status_data %}"{{ item.status }}",{% endfor %}
+        ];
+        const statusCounts = [
+            {% for item in status_data %}{{ item.count }},{% endfor %}
+        ];
+
+        new Chart(document.getElementById('statusChart'), {
+            type: 'bar',
+            data: {
+                labels: statusLabels.length ? statusLabels : ['No Data'],
+                datasets: [{
+                    label: 'Applications',
+                    data: statusCounts.length ? statusCounts : [0],
+                    backgroundColor: '#1e3a5f'
+                }]
+            },
+            options: { responsive: true }
+        });
+
+        // Category Chart Data
+        const categoryLabels = [
+            {% for item in category_data %}"{{ item.category }}",{% endfor %}
+        ];
+        const categoryCounts = [
+            {% for item in category_data %}{{ item.count }},{% endfor %}
+        ];
+
+        new Chart(document.getElementById('categoryChart'), {
+            type: 'doughnut',
+            data: {
+                labels: categoryLabels.length ? categoryLabels : ['No Data'],
+                datasets: [{
+                    data: categoryCounts.length ? categoryCounts : [0],
+                    backgroundColor: ['#1e3a5f', '#fd7e14', '#198754', '#6f42c1']
+                }]
+            },
+            options: { responsive: true }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offer Letter</title>
+<style>
+body{font-family:Poppins,Arial;background:#f2f5f9;margin:0;padding:15px}
+.card{background:#fff;max-width:650px;margin:30px auto;padding:25px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+h2{color:#0b57d0;margin-top:0;text-align:center}
+.badge-green{background:#d4edda;color:#155724;padding:5px 12px;border-radius:12px;font-size:12px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:15px}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+th{color:#0b57d0;width:35%}
+.btn{display:inline-block;background:#0b57d0;color:#fff;padding:10px 20px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:600;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>📄 Offer Letter</h2>
+<p style="text-align:center"><span class="badge-green">🎉 Congratulations, You are Selected!</span></p>
+<table>
+<tr><th>Student Name</th><td>{{student.full_name}}</td></tr>
+<tr><th>Course</th><td>{{student.course}}</td></tr>
+<tr><th>Company</th><td>{{app.company.company_name}}</td></tr>
+<tr><th>Job Role</th><td>{{app.company.job_role}}</td></tr>
+<tr><th>Package</th><td><b style="color:#0b57d0">{{app.offer_package|default:app.company.package}}</b></td></tr>
+<tr><th>Joining Date</th><td>{{app.offer_joining_date|default:"Will be notified"}}</td></tr>
+<tr><th>Location</th><td>{{app.offer_location|default:app.company.location}}</td></tr>
+<tr><th>Remarks</th><td>{{app.offer_remarks|default:"-"}}</td></tr>
+<tr><th>Offer Date</th><td>{{app.offer_uploaded_at|date:"d M, Y"}}</td></tr>
+</table>
+<div style="text-align:center">
+<a href="/home/" class="btn">← Back to Home</a>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Company</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef2f7; margin: 0; padding: 20px; }
+        .container { max-width: 650px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { color: #1e3a5f; text-align: center; margin-top: 0; }
+        label { font-weight: bold; display: block; margin-top: 15px; color: #333; }
+        input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; background: #1e3a5f; color: white; padding: 12px; border: none; border-radius: 6px; margin-top: 20px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #2c5a8a; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #1e3a5f; text-decoration: none; }
+        .msg { padding: 10px; border-radius: 6px; margin-bottom: 15px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Edit Company</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="msg {% if message.tags == 'error' %}error{% else %}success{% endif %}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Company Name</label>
+            <input type="text" name="company_name" value="{{ company.company_name }}" required>
+
+            <label>Job Role</label>
+            <input type="text" name="job_role" value="{{ company.job_role }}" required>
+
+            <label>Package</label>
+            <input type="text" name="package" value="{{ company.package }}" placeholder="e.g. 5 LPA" required>
+
+            <label>Minimum Percentage</label>
+            <input type="number" name="min_percentage" value="{{ company.min_percentage }}" min="0" max="100" required>
+
+            <label>Category</label>
+            <select name="category">
+                <option value="Technical" {% if company.category == 'Technical' %}selected{% endif %}>Technical</option>
+                <option value="Non-Technical" {% if company.category == 'Non-Technical' %}selected{% endif %}>Non-Technical</option>
+            </select>
+
+            <label>Drive Date</label>
+            <input type="date" name="drive_date" value="{{ company.drive_date|date:'Y-m-d' }}">
+
+            <label>Last Date To Apply</label>
+            <input type="date" name="last_date_to_apply" value="{{ company.last_date_to_apply|date:'Y-m-d' }}">
+
+            <label>Location</label>
+            <input type="text" name="location" value="{{ company.location }}" placeholder="e.g. On Campus / Noida">
+
+            <label>Vacancies</label>
+            <input type="number" name="vacancies" value="{{ company.vacancies }}" min="1">
+
+            <label>Meet Link (optional)</label>
+            <input type="url" name="meet_link" value="{{ company.meet_link }}" placeholder="https://meet.google.com/...">
+
+            <label>Description</label>
+            <textarea name="description" rows="4" placeholder="Job description, eligibility, perks etc.">{{ company.description }}</textarea>
+
+            <button type="submit">Update Company</button>
+        </form>
+
+        <a class="back-link" href="/college-home/">Back to College Home</a>
+    </div>
+</body>
+</html>

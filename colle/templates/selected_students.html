@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selected Students</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef2f7; margin: 0; padding: 20px; }
+        .container { max-width: 1100px; margin: auto; }
+        h2 { color: #1e3a5f; text-align: center; }
+        .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
+        .btn { background: #1e3a5f; color: white; padding: 9px 14px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+        .btn.green { background: #198754; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
+        th { background: #198754; color: white; }
+        .badge { background: #d4edda; color: #155724; padding: 4px 9px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .offer-link { color: #1e3a5f; text-decoration: none; font-weight: bold; }
+        .empty { background: white; padding: 30px; text-align: center; border-radius: 10px; color: #666; }
+        .pagination { text-align: center; margin-top: 20px; }
+        .pagination a, .pagination span { margin: 0 4px; padding: 7px 12px; background: white; border-radius: 5px; text-decoration: none; color: #1e3a5f; }
+        .back-link { display: inline-block; margin-top: 15px; color: #1e3a5f; text-decoration: none; }
+        @media (max-width: 700px) {
+            table { font-size: 12px; }
+            th, td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Selected Students</h2>
+
+        <div class="btn-row">
+            <a class="btn green" href="/export-csv/">Download CSV Report</a>
+            <a class="btn" href="/dashboard/">Dashboard</a>
+            <a class="btn" href="/college-home/">College Home</a>
+        </div>
+
+        {% if applications %}
+        <table>
+            <tr>
+                <th>Student</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Company</th>
+                <th>Job Role</th>
+                <th>Package</th>
+                <th>Status</th>
+                <th>Offer Letter</th>
+            </tr>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.student.full_name }}</td>
+                <td>{{ app.student.email }}</td>
+                <td>{{ app.student.course }}</td>
+                <td>{{ app.company.company_name }}</td>
+                <td>{{ app.company.job_role }}</td>
+                <td>{{ app.company.package }}</td>
+                <td><span class="badge">{{ app.status }}</span></td>
+                <td>
+                    {% if app.offer_letter %}
+                        <a class="offer-link" href="{{ app.offer_letter.url }}" target="_blank">View / Download</a>
+                    {% else %}
+                        <a class="offer-link" href="/upload-offer/{{ app.id }}/">Upload Now</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <div class="empty">
+                <h3>Abhi koi student selected nahi hai</h3>
+                <p>Jab koi application Selected hogi ya offer letter upload hoga, to yaha dikhega.</p>
+            </div>
+        {% endif %}
+
+        {% if page_obj.paginator.num_pages > 1 %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <a class="back-link" href="/dashboard/">Back to Dashboard</a>
+    </div>
+</body>
+</html>

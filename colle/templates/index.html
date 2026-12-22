@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Placement System - MIMT</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#0b57d0 0%, #00c6ff 100%);}
+
+/* MIMT TOP - COLOUR WALA */
+.mimt-top{
+  position:fixed;
+  top:0;left:0;width:100%;
+  background:linear-gradient(90deg,#061a3a 0%, #0b57d0 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:12px 15px;
+  z-index:999;
+  box-shadow:0 4px 20px rgba(0,0,0,0.3);
+  border-bottom:2px solid rgba(255,255,255,0.2);
+}
+.mimt-logo{
+  width:46px;height:46px;
+  background:#fff;
+  color:#0b57d0;
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:800;
+}
+.mimt-info{text-align:left;}
+.mimt-info h1{font-size:20px;font-weight:800;color:#fff;letter-spacing:1.5px;line-height:1;}
+.mimt-info h2{font-size:11px;font-weight:600;color:#a9d0ff;margin-top:2px;letter-spacing:0.5px;}
+.mimt-info p{font-size:10px;font-weight:700;color:#ffd95a;letter-spacing:1.5px;margin-top:1px;}
+
+.page-center{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:110px 15px 30px 15px;
+}
+.main{
+  width:100%;max-width:430px;
+  background:#fff;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.35);
+  animation:pop 0.5s ease;
+}
+@keyframes pop{0%{transform:translateY(20px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.header{
+  background:linear-gradient(90deg,#0b57d0,#1a8cff);
+  color:#fff;text-align:center;
+  padding:18px;font-size:20px;font-weight:700;
+}
+.content{padding:26px}
+.label{font-size:13px;font-weight:600;color:#222;margin-bottom:6px;margin-top:12px}
+select, .input{
+  width:100%;padding:13px 14px;
+  border:2px solid #c9d6ea;border-radius:12px;
+  font-size:14px;outline:none;background:#f8faff;
+}
+select:focus,.input:focus{border-color:#0b57d0;background:#fff}
+#formDiv{display:none;margin-top:10px}
+.btn-row{display:flex;gap:12px;justify-content:center;margin-top:20px}
+.btn{padding:10px 28px;border-radius:25px;border:2px solid #0b57d0;cursor:pointer;font-weight:600;background:#fff;color:#0b57d0}
+.btn-fill{background:#0b57d0;color:#fff}
+.err{background:#ffe0e0; color:#d8000c; padding:10px; border-radius:10px; font-size:13px; text-align:center; margin-bottom:12px;}
+.links{display:none; justify-content:space-between; margin-top:18px; font-size:13px}
+.links a{color:#0b57d0;text-decoration:none;font-weight:700;background:#eef4ff;padding:6px 14px;border-radius:20px;}
+</style>
+</head>
+<body>
+
+<div class="mimt-top">
+  <div class="mimt-logo">M</div>
+  <div class="mimt-info">
+    <h1>MIMT</h1>
+    <h2>MICROWEB INSTITUTE OF MANAGEMENT TECHNOLOGY</h2>
+    <p>BELTHARA ROAD - BALLIA</p>
+  </div>
+</div>
+
+<div class="page-center">
+<div class="main">
+  <div class="header">College Placement System</div>
+  <div class="content">
+    {% if messages %}
+      {% for m in messages %}<div class="err">{{ m }}</div>{% endfor %}
+    {% endif %}
+
+    <form method="POST" action="/">
+      {% csrf_token %}
+      <div class="label">User Type - Select User</div>
+      <select name="user_type" id="userType" onchange="checkUser()" required>
+        <option value="">-- Select User --</option>
+        <option value="Student">Student</option>
+        <option value="College">College</option>
+        <option value="Admin">Admin</option>
+      </select>
+
+      <div id="formDiv">
+        <div class="label">Mobile Number</div>
+        <input type="text" name="mobile" class="input" placeholder="Mobile Number" required>
+        <div class="label">Password</div>
+        <input type="password" name="password" class="input" placeholder="Enter Password" required>
+        <div class="btn-row">
+          <button class="btn btn-fill" type="submit">Login</button>
+          <button class="btn" type="reset">Reset</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="links" id="studentLinks">
+      <a href="/newuser/">New User</a>
+      <a href="/forget/">Forget Password</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+function checkUser(){
+  let type = document.getElementById('userType').value;
+  let formDiv = document.getElementById('formDiv');
+  let links = document.getElementById('studentLinks');
+  if(type){
+    formDiv.style.display = 'block';
+    links.style.display = type === 'Student' ? 'flex' : 'none';
+  } else {
+    formDiv.style.display = 'none';
+    links.style.display = 'none';
+  }
+}
+</script>
+</body>
+</html>

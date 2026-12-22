@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Home</title>
+<style>
+body{font-family:Poppins,Arial;background:#f2f5f9;margin:0}
+.nav{background:#0b57d0;color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.nav a{color:#fff;text-decoration:none;margin-left:10px;font-size:13px;font-weight:600}
+.notif-bell{position:relative}
+.notif-count{background:#dc3545;color:#fff;border-radius:50%;padding:2px 6px;font-size:11px;position:absolute;top:-8px;right:-8px}
+.box{background:#fff;padding:15px;margin:15px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.btn{padding:7px 14px;border-radius:20px;text-decoration:none;color:#fff;font-size:12px;display:inline-block;font-weight:600}
+.blue{background:#0b57d0}.gray{background:#6c757d}.green{background:#198754}
+.badge{padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;display:inline-block;margin-top:6px;text-decoration:none}
+.badge-red{background:#f8d7da;color:#721c24}
+.badge-blue{background:#e3f2fd;color:#0b57d0;border:1px solid #0b57d0}
+.badge-blue:hover{background:#0b57d0;color:#fff}
+.badge-green{background:#d4edda;color:#155724}
+.company-card{border:1px solid #eee;padding:12px;border-radius:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px;border-bottom:1px solid #eee;text-align:left}
+.profile-img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #0b57d0}
+.flex{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.msg-error{background:#fee2e2;color:#991b1b;border:1px solid #ef4444;padding:12px;border-radius:8px;text-align:center;font-weight:bold;margin:15px 15px 0 15px}
+.msg-success{background:#dcfce7;color:#166534;border:1px solid #22c55e;padding:12px;border-radius:8px;text-align:center;font-weight:bold;margin:15px 15px 0 15px}
+.pagination{text-align:center;margin-top:15px}
+.pagination a,.pagination span{margin:0 4px;padding:7px 12px;background:#eef2f7;border-radius:5px;text-decoration:none;color:#0b57d0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="nav">
+<div><b>Welcome, {{student.full_name}}</b></div>
+<div>
+<a href="/notifications/" class="notif-bell">🔔 Notifications
+{% if notifications_count > 0 %}<span class="notif-count">{{notifications_count}}</span>{% endif %}
+</a> |
+<a href="/edit-profile/">Edit Profile</a> |
+<a href="/academy/">Academy Details</a> |
+<a href="/chat-list/">Chat</a> |
+<a href="/logout/">Logout</a>
+</div>
+</div>
+
+{% if messages %}
+{% for message in messages %}
+<div class="{% if message.tags == 'error' %}msg-error{% else %}msg-success{% endif %}">{{ message }}</div>
+{% endfor %}
+{% endif %}
+
+<div class="box">
+<h3 style="color:#0b57d0;margin-top:0">Personal Details</h3>
+<div class="flex">
+<div>
+{% if student.photo %}
+<img src="{{student.photo.url}}" class="profile-img">
+{% else %}
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="profile-img">
+{% endif %}
+</div>
+<div style="flex:1">
+<table>
+<tr><th>Full Name</th><td>{{student.full_name}}</td><th>Father Name</th><td>{{student.father_name}}</td></tr>
+<tr><th>Email</th><td>{{student.email}}</td><th>Mobile</th><td>{{student.mobile}}</td></tr>
+<tr><th>Course</th><td>{{student.course}}</td><th>DOB / Gender</th><td>{{student.dob}} / {{student.gender}}</td></tr>
+<tr><th>Address</th><td colspan="3">{{student.address}}</td></tr>
+</table>
+<br>
+<a href="/edit-profile/" class="btn blue">✏️ Edit Profile</a>
+</div>
+</div>
+</div>
+
+<div class="box">
+<h3 style="color:#0b57d0;margin-top:0">Academy Details</h3>
+{% if academic %}
+<table>
+<tr><th>10th </th><td>{{academic.tenth_per|cut:'%' }}%</td><th>10th Passing Year</th><td>{{academic.passing_year_10}}</td></tr>
+<tr><th>12th </th><td>{{academic.twelfth_per|cut:'%' }}%</td><th>12th Passing Year</th><td>{{academic.passing_year_12}}</td></tr>
+<tr><th>Graduation %</th><td><b style="color:#0b57d0">{{academic.graduation_per|cut:'%' }}%</b></td><th>Grad Year</th><td>{{academic.graduation_year}}</td></tr>
+<tr><th>Skills</th><td>{{academic.skills}}</td><th>Project</th><td>{{academic.project_title}} - {{academic.project_desc}}</td></tr>
+<tr>
+<th>Resume</th>
+<td>{% if academic.resume %}<a href="{{academic.resume.url}}" target="_blank" style="color:#0b57d0;font-weight:600">View Resume</a>{% else %}No Resume{% endif %}</td>
+<th>Project File</th>
+<td>{% if academic.project_file %}<a href="{{academic.project_file.url}}" target="_blank" style="color:#0b57d0;font-weight:600">View Project File</a>{% else %}No File{% endif %}</td>
+</tr>
+</table>
+{% else %}
+<p style="color:red">Academy Details Not Filled - <a href="/academy/">Fill Now</a></p>
+{% endif %}
+</div>
+
+<div class="box">
+<h3 style="color:#0b57d0;margin-top:0">Available Companies</h3>
+<p style="font-size:14px">Your Graduation % : <b>{% if academic %}{{academic.graduation_per|cut:'%' }}%{% else %}Not Filled{% endif %}</b></p>
+
+{% for c in companies %}
+<div class="company-card">
+<div style="font-size:13px;flex:1">
+<b>{{c.company_name}} - {{c.job_role}}</b><br>
+<small>📦 Package: {{c.package}} | 🎓 Need: {{c.min_percentage}}% | 📍 {{c.location|default:"On Campus"}}</small><br>
+<small>📅 Drive: {{c.drive_date}}</small><br>
+{% for app in applications %}
+  {% if app.company.id == c.id %}
+    {% if app.status == 'Rejected' %}<span class="badge badge-red">❌ Rejected</span>{% endif %}
+    {% if app.status == 'Interview' %}<a href="/interview-detail/{{app.id}}/" class="badge badge-blue">✏️ Interview Scheduled - Click to View Details</a>{% endif %}
+    {% if app.status == 'Shortlisted' %}<span class="badge badge-blue">✅ Shortlisted</span>{% endif %}
+    {% if app.status == 'Selected' %}
+      <span class="badge badge-green">🎉 Selected</span>
+      <a href="/offer-letter/{{app.id}}/" class="badge badge-blue">📄 View Offer Letter</a>
+    {% endif %}
+  {% endif %}
+{% endfor %}
+</div>
+<div>
+{% if c.id in applied_ids or c.id in applied_company_ids %}
+<span class="btn gray">Applied</span>
+<a href="/chat/{{c.id}}/" class="btn blue" style="margin-left:5px">Chat</a>
+{% else %}
+{% if academic %}
+<a href="/apply/{{c.id}}/" class="btn blue">Apply Now</a>
+{% else %}
+<a href="/apply/{{c.id}}/" class="btn blue" onclick="alert('Please fill in your Academy Details first. You can apply to a company only after that!')">Apply Now</a>
+{% endif %}
+{% endif %}
+</div>
+</div>
+{% empty %}
+<p>No companies available right now.</p>
+{% endfor %}
+
+{% if companies.has_other_pages %}
+<div class="pagination">
+{% if companies.has_previous %}<a href="?page={{companies.previous_page_number}}">Previous</a>{% endif %}
+<span>Page {{companies.number}} of {{companies.paginator.num_pages}}</span>
+{% if companies.has_next %}<a href="?page={{companies.next_page_number}}">Next</a>{% endif %}
+</div>
+{% endif %}
+
+<div style="margin-top:20px">
+<h3>My Application Status</h3>
+<table>
+<tr><th>Company</th><th>Need %</th><th>Status</th><th>Offer Letter</th><th>Chat</th></tr>
+{% for app in applications %}
+<tr>
+<td>{{app.company.company_name}}</td>
+<td>{{app.company.min_percentage}}%</td>
+<td>
+  {% if app.status == 'Interview' %}
+    <a href="/interview-detail/{{app.id}}/" style="color:#0b57d0;font-weight:bold;text-decoration:none">✏️ {{app.status}} - View</a>
+  {% elif app.status == 'Selected' %}
+    <span style="color:#166534;font-weight:bold">🎉 Selected</span>
+  {% else %}
+    <b>{{app.status}}</b>
+  {% endif %}
+</td>
+<td>
+{% if app.status == 'Selected' %}
+  <a href="/offer-letter/{{app.id}}/" style="color:#0b57d0;font-weight:600">View Offer</a>
+{% else %}-{% endif %}
+</td>
+<td><a href="/chat/{{app.company.id}}/">Chat</a></td>
+</tr>
+{% empty %}
+<tr><td colspan="5">No Applications Yet</td></tr>
+{% endfor %}
+</table>
+</div>
+</div>
+</body>
+</html>

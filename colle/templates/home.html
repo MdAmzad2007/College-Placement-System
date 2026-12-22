@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home - College Placement</title>
+<style>
+body{font-family:Poppins;margin:0;background:#f2f5f9}
+.nav{background:#0b57d0;color:#fff;padding:12px 15px;display:flex;justify-content:space-between}
+.card{background:#fff;padding:15px;margin:15px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.btn{padding:8px 14px;border-radius:20px;text-decoration:none;color:#fff;font-size:12px;display:inline-block}
+.green{background:#28a745}.blue{background:#0b57d0}.gray{background:#6c757d}.red{background:#dc3545}
+.badge{padding:4px 10px;border-radius:12px;font-size:11px}
+.badge-y{background:#fff3cd;color:#856404}.badge-g{background:#d4edda;color:#155724}.badge-r{background:#f8d7da;color:#721c24}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="nav">
+<div>Welcome: {{student.full_name}} | {{student.course}}</div>
+<div><a href="/academy/" style="color:#fff">Academy</a> | <a href="/logout/" style="color:#fff">Logout</a></div>
+</div>
+
+<div class="card">
+<h3 style="margin:0 0 10px">My Profile</h3>
+<div class="grid">
+<div>
+<b>Photo:</b><br>
+{% if student.photo %}<img src="{{student.photo.url}}" width="80" height="100" style="border-radius:6px;border:1px solid #ccc;object-fit:cover">{% else %}No Photo{% endif %}<br>
+Name: {{student.full_name}}<br>
+Email: {{student.email}}<br>
+Mobile: {{student.mobile}}<br>
+Course: {{student.course}}
+</div>
+<div>
+<h4 style="margin:0 0 5px">Academic & Project</h4>
+{% if academic %}
+10th: {{academic.tenth_per}}% ({{academic.passing_year_10}})<br>
+12th: {{academic.twelfth_per}}% ({{academic.passing_year_12}})<br>
+Graduation: <b>{{academic.graduation_per}}%</b> ({{academic.graduation_year}})<br>
+Skills: {{academic.skills}}<br>
+Project: {{academic.project_title}}<br>
+{% if academic.resume %}<a href="{{academic.resume.url}}" target="_blank">📄 View Resume</a><br>{% endif %}
+{% if academic.project_file %}<a href="{{academic.project_file.url}}" target="_blank">📁 View Project File</a>{% endif %}
+{% else %}
+No Academy Details Filled. <a href="/academy/">Fill Now</a>
+{% endif %}
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">My Applications: {{my_apps.count}} | Total Companies: {{companies.count}}</h3>
+{% for app in my_apps %}
+<div style="border-bottom:1px solid #eee;padding:8px 0">
+<b>{{app.company.company_name}}</b> - {{app.company.job_role}} ({{app.company.package}})
+{% if app.status == 'Applied' %}<span class="badge badge-y">{{app.status}}</span>{% endif %}
+{% if app.status == 'Shortlisted' %}<span class="badge badge-g">{{app.status}}</span>{% endif %}
+{% if app.status == 'Rejected' %}<span class="badge badge-r">{{app.status}}</span>{% endif %}
+</div>
+{% empty %}
+<p>Abhi koi company me Apply nahi kiya</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">All Companies - Apply Here</h3>
+{% for c in companies %}
+<div style="border:1px solid #e0e0e0;border-radius:8px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center">
+<div>
+<b>{{c.company_name}}</b><br>
+<small>{{c.job_role}} | Package: {{c.package}} | Min: {{c.min_percentage}}% | Date: {{c.drive_date}}</small><br>
+<small>Applied: {{c.placementapplication_set.count}} Students</small>
+</div>
+<div>
+{% if c.id in applied_ids %}
+<span class="btn gray">Applied ✓</span>
+{% else %}
+<a href="/apply/{{c.id}}/" class="btn blue">Apply Now</a>
+{% endif %}
+</div>
+</div>
+{% empty %}
+<p>No Companies Added Yet</p>
+{% endfor %}
+</div>
+
+</body>
+</html>

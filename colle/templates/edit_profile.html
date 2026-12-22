@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef2f7; margin: 0; padding: 20px; }
+        .container { max-width: 650px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { color: #1e3a5f; text-align: center; margin-top: 0; }
+        label { font-weight: bold; display: block; margin-top: 15px; color: #333; }
+        input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; background: #1e3a5f; color: white; padding: 12px; border: none; border-radius: 6px; margin-top: 20px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #2c5a8a; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #1e3a5f; text-decoration: none; }
+        .msg { padding: 10px; border-radius: 6px; margin-bottom: 15px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .note { font-size: 13px; color: #666; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Edit Profile</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="msg {% if message.tags == 'error' %}error{% else %}success{% endif %}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label>Full Name</label>
+            <input type="text" name="full_name" value="{{ student.full_name }}" required>
+
+            <label>Father Name</label>
+            <input type="text" name="father_name" value="{{ student.father_name }}" required>
+
+            <label>Date of Birth</label>
+            <input type="text" name="dob" value="{{ student.dob }}" placeholder="DD/MM/YYYY">
+
+            <label>Gender</label>
+            <select name="gender">
+                <option value="Male" {% if student.gender == 'Male' %}selected{% endif %}>Male</option>
+                <option value="Female" {% if student.gender == 'Female' %}selected{% endif %}>Female</option>
+                <option value="Other" {% if student.gender == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+
+            <label>Mobile</label>
+            <input type="text" name="mobile" value="{{ student.mobile }}" required>
+
+            <label>Course</label>
+            <input type="text" name="course" value="{{ student.course }}" required>
+
+            <label>Address</label>
+            <textarea name="address" rows="3">{{ student.address }}</textarea>
+
+            <label>Change Photo (optional)</label>
+            <input type="file" name="photo" accept="image/*">
+            {% if student.photo %}
+                <p class="note">Current photo: {{ student.photo.name }}</p>
+            {% endif %}
+
+            <hr style="margin-top:25px; border:0; border-top:1px solid #eee;">
+            <h3 style="color:#1e3a5f;">Change Password (optional)</h3>
+            <p class="note">Agar password change nahi karna hai to dono box khali chhod do.</p>
+
+            <label>New Password</label>
+            <input type="password" name="new_password" placeholder="Min 6 characters">
+
+            <label>Confirm New Password</label>
+            <input type="password" name="confirm_password" placeholder="Repeat new password">
+
+            <button type="submit">Update Profile</button>
+        </form>
+
+        <a class="back-link" href="/home/">Back to Home</a>
+    </div>
+</body>
+</html>

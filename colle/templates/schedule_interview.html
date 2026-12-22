@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head><title>Schedule Interview</title>
+<style>body{background:#f6f7fb;font-family:Segoe UI;padding:20px}
+.box{background:#fff;max-width:550px;margin:30px auto;padding:25px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.1)}
+input,select,textarea{width:100%;padding:10px;margin:8px 0 15px 0;border:1px solid #ccc;border-radius:6px}
+button{background:#1746a2;color:#fff;padding:12px;width:100%;border:none;border-radius:6px;font-size:16px;cursor:pointer}
+label{font-weight:bold;font-size:13px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Interview Schedule</h2>
+<p>Student: <b>{{app.student.full_name}}</b> ({{app.student.email}})<br>Company: <b>{{app.company.company_name}} - {{app.company.job_role}}</b></p>
+<hr>
+<form method="POST">
+{% csrf_token %}
+<label>Interview Date *</label>
+<input type="date" name="interview_date" value="{{existing.interview_date|date:'Y-m-d'}}" required>
+
+<label>Interview Time *</label>
+<input type="time" name="interview_time" value="{{existing.interview_time|time:'H:i'}}" required>
+
+<label>Venue / Location *</label>
+<input type="text" name="venue" value="{{existing.venue}}" placeholder="e.g. MIMT Seminar Hall, Greater Noida" required>
+
+<label>Mode</label>
+<select name="mode">
+<option {% if existing.mode == 'On Campus' %}selected{% endif %}>On Campus</option>
+<option {% if existing.mode == 'Online' %}selected{% endif %}>Online</option>
+<option {% if existing.mode == 'Off Campus' %}selected{% endif %}>Off Campus</option>
+</select>
+
+<label>Online Meeting Link (if Online)</label>
+<input type="url" name="meeting_link" value="{{existing.meeting_link}}" placeholder="https://meet.google.com/...">
+
+<label>Instructions for Student</label>
+<textarea name="instructions" rows="4" placeholder="Resume, ID Card, Formal Dress, etc">{{existing.instructions}}</textarea>
+
+<button type="submit">Schedule & Send to Student</button>
+</form>
+<br><a href="/college-home/">← Back to College Home</a>
+</div>
+</body>
+</html>

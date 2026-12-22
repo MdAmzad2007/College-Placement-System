@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Academy Details</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{background:linear-gradient(135deg,#0b57d0,#6ec1ff);font-family:Poppins,sans-serif;display:flex;justify-content:center;padding:20px;min-height:100vh;margin:0}
+.card{width:550px;background:#fff;border-radius:15px;padding:20px;box-shadow:0 8px 25px rgba(0,0,0,.2);height:fit-content}
+.input{width:100%;padding:10px;margin:5px 0 14px;border:1.5px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:15px;display:block}
+.input:focus{border-color:#0b57d0;outline:none}
+.btn{width:100%;padding:12px;background:#0b57d0;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:16px}
+.btn:hover{background:#0948b0}
+label{font-size:13px;font-weight:600;display:block}
+.file-box{border:2px dashed #0b57d0;padding:12px;border-radius:10px;background:#f0f7ff;margin-bottom:12px}
+.file-box label{margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="card">
+<h3 style="text-align:center;color:#0b57d0">Academy Details + File Upload</h3>
+
+<form method="POST" action="/academy/" enctype="multipart/form-data" autocomplete="off">
+{% csrf_token %}
+
+<label>10th % (Only Number - e.g. 78)</label>
+<input class="input" type="number" min="0" max="100" step="0.1" name="tenth_per" placeholder="78" autocomplete="off" required>
+
+<label>10th Year</label>
+<input class="input" type="text" name="passing_year_10" placeholder="2020" autocomplete="off" required>
+
+<label>12th % (Only Number - e.g. 60)</label>
+<input class="input" type="number" min="0" max="100" step="0.1" name="twelfth_per" placeholder="60" autocomplete="off" required>
+
+<label>12th Year</label>
+<input class="input" type="text" name="passing_year_12" placeholder="2022" autocomplete="off" required>
+
+<label>Graduation / CGPA - Yahi se Eligibility check hoga (Only Number - e.g. 75)</label>
+<input class="input" type="number" min="0" max="100" step="0.1" name="graduation_per" placeholder="75" autocomplete="off" required>
+
+<label>Graduation Year</label>
+<input class="input" type="text" name="graduation_year" placeholder="2026" autocomplete="off" required>
+
+<label>Skills</label>
+<input class="input" type="text" name="skills" id="skillsInput" placeholder="Jaise: Python, Django, HTML" list="skillSuggestions" autocomplete="off" required>
+<datalist id="skillSuggestions">
+<option value="Python"></option>
+<option value="Java"></option>
+<option value="JavaScript"></option>
+<option value="C"></option>
+<option value="C++"></option>
+<option value="C#"></option>
+<option value="HTML"></option>
+<option value="CSS"></option>
+<option value="Django"></option>
+<option value="React"></option>
+<option value="Angular"></option>
+<option value="Node.js"></option>
+<option value="SQL"></option>
+<option value="MySQL"></option>
+<option value="MongoDB"></option>
+<option value="PHP"></option>
+<option value="Laravel"></option>
+<option value="Android"></option>
+<option value="Flutter"></option>
+<option value="Data Analysis"></option>
+<option value="Excel"></option>
+<option value="Communication"></option>
+</datalist>
+
+<label>Project Title</label>
+<input class="input" type="text" name="project_title" placeholder="Jaise: College Placement System" autocomplete="off">
+
+<label>Project Description</label>
+<textarea class="input" name="project_desc" rows="3" placeholder="Project ke baare me likho..." autocomplete="off"></textarea>
+
+<div class="file-box">
+<label>📄 Upload Resume (PDF/DOC)</label>
+<input class="input" type="file" name="resume" accept=".pdf,.doc,.docx">
+</div>
+
+<div class="file-box">
+<label>📁 Upload Project File (ZIP / PDF / PPT)</label>
+<input class="input" type="file" name="project_file" accept=".zip,.pdf,.ppt,.pptx,.docx">
+</div>
+
+<button class="btn" type="submit">Save & Go to Home</button>
+</form>
+<div style="text-align:center;margin-top:10px"><a href="/home/">← Back to Home</a></div>
+</div>
+</body>
+</html>

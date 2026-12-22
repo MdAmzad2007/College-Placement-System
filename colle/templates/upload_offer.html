@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offer Letter Details</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#eef3f8;display:flex;justify-content:center;padding:30px 15px}
+.card{background:#fff;width:100%;max-width:650px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.1);overflow:hidden}
+.head{background:linear-gradient(135deg,#0d6efd,#0dcaf0);color:#fff;padding:22px;text-align:center}
+.head h2{font-size:24px}
+.body{padding:25px}
+.info{background:#f4f7fb;border-radius:12px;padding:18px;margin-bottom:20px}
+.info p{margin:8px 0;font-size:15px;color:#333}
+.info b{color:#0d6efd;display:inline-block;width:110px}
+label{font-weight:600;display:block;margin:15px 0 6px;color:#222}
+input,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:15px}
+textarea{height:90px;resize:vertical}
+.btn{width:100%;margin-top:22px;background:#198754;color:#fff;border:none;padding:14px;border-radius:10px;font-size:17px;cursor:pointer}
+.btn:hover{background:#157347}
+.back{display:block;text-align:center;margin-top:15px;color:#0d6efd;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head"><h2>Offer Letter Details</h2></div>
+  <div class="body">
+    <div class="info">
+      <p><b>Student:</b> {{ app.student.full_name }}</p>
+      <p><b>Email:</b> {{ app.student.email }}</p>
+      <p><b>Course:</b> {{ app.student.course }}</p>
+      <p><b>Company:</b> {{ app.company.company_name }}</p>
+      <p><b>Job Role:</b> {{ app.company.job_role }}</p>
+      <p><b>Status:</b> {{ app.status }}</p>
+    </div>
+
+    <form method="POST">
+      {% csrf_token %}
+      <label>Package (Sirf yahi bharna hai)</label>
+      <input type="text" name="offer_package" value="{{ app.company.package }}" placeholder="Jaise: 5 LPA" required>
+
+      <label>Joining Date</label>
+      <input type="date" name="offer_joining_date" value="{{ app.offer_joining_date|date:'Y-m-d' }}">
+
+      <label>Job Location</label>
+      <input type="text" name="offer_location" value="{{ app.offer_location|default:app.company.location }}" placeholder="Jaise: Noida, On Campus">
+
+      <label>Remarks / Instructions</label>
+      <textarea name="offer_remarks" placeholder="Student ke liye koi extra baat...">{{ app.offer_remarks }}</textarea>
+
+      <button type="submit" class="btn">Save Offer Details</button>
+    </form>
+
+    <a class="back" href="/college-home/">← Back to College Home</a>
+  </div>
+</div>
+</body>
+</html>

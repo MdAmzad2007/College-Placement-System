@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notifications</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef2f7; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; }
+        h2 { color: #1e3a5f; text-align: center; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+        .btn { background: #1e3a5f; color: white; padding: 9px 14px; border-radius: 6px; text-decoration: none; font-size: 14px; }
+        .btn.green { background: #198754; }
+        .notif { background: white; padding: 16px; border-radius: 10px; margin-bottom: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.07); border-left: 5px solid #1e3a5f; }
+        .notif.unread { border-left-color: #fd7e14; background: #fff8f0; }
+        .notif h3 { margin: 0 0 6px; color: #1e3a5f; font-size: 17px; }
+        .notif p { margin: 4px 0; color: #444; }
+        .time { font-size: 12px; color: #888; }
+        .read-btn { display: inline-block; margin-top: 8px; background: #198754; color: white; padding: 6px 12px; border-radius: 5px; text-decoration: none; font-size: 13px; }
+        .empty { background: white; padding: 30px; text-align: center; border-radius: 10px; color: #666; }
+        .pagination { text-align: center; margin-top: 20px; }
+        .pagination a, .pagination span { margin: 0 4px; padding: 7px 12px; background: white; border-radius: 5px; text-decoration: none; color: #1e3a5f; }
+        .back-link { display: inline-block; margin-top: 15px; color: #1e3a5f; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>My Notifications</h2>
+        <p style="text-align:center; color:#555;">Hello {{ student.full_name }}</p>
+
+        <div class="top-bar">
+            <a class="btn green" href="/notifications/mark-all-read/">Mark All As Read</a>
+            <a class="btn" href="/home/">Back to Home</a>
+        </div>
+
+        {% for n in notifications %}
+            <div class="notif {% if not n.is_read %}unread{% endif %}">
+                <h3>
+                    {% if not n.is_read %}🔵 {% endif %}{{ n.title }}
+                </h3>
+                <p>{{ n.message }}</p>
+                <p class="time">{{ n.created_at|date:"d M Y, h:i A" }}</p>
+
+                {% if not n.is_read %}
+                    <a class="read-btn" href="/notifications/{{ n.id }}/read/">Mark As Read</a>
+                {% else %}
+                    <span style="font-size:13px; color:#198754;">✓ Read</span>
+                {% endif %}
+            </div>
+        {% empty %}
+            <div class="empty">
+                <h3>No Notifications Yet</h3>
+                <p>Jab bhi interview schedule hoga ya status change hoga, yaha notification aa jayega.</p>
+            </div>
+        {% endfor %}
+
+        {% if page_obj.paginator.num_pages > 1 %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <a class="back-link" href="/home/">Back to Home</a>
+    </div>
+</body>
+</html>

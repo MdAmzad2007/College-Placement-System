@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ company.company_name }} Applications</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{font-family:Segoe UI,sans-serif;box-sizing:border-box}
+body{background:#f6f7fb;margin:0}
+.header{background:#1746a2;color:#fff;padding:15px 25px;display:flex;justify-content:space-between;align-items:center}
+.btn{border:1px solid #fff;color:#fff;padding:6px 12px;border-radius:6px;text-decoration:none;font-size:13px}
+.confirmed-btn{background:#22c55e;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:bold;display:inline-block;margin-bottom:10px}
+.container{padding:20px;max-width:1300px;margin:auto}
+.box{background:#fff;padding:15px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,.05);margin-bottom:15px}
+.table-box{background:#fff;border-radius:8px;overflow:auto;box-shadow:0 2px 5px rgba(0,0,0,.05)}
+table{width:100%;border-collapse:collapse}
+th{background:#1746a2;color:#fff;padding:12px 8px;text-align:left;font-size:12px;white-space:nowrap}
+td{padding:10px 8px;border-top:1px solid #eee;font-size:12px;vertical-align:top}
+.badge{padding:4px 8px;border-radius:12px;font-size:11px;font-weight:bold;display:inline-block;text-decoration:none}
+.b-green{background:#dcfce7;color:#166534}
+.b-blue{background:#dbeafe;color:#1e40af}
+.b-orange{background:#ffedd5;color:#9a3412}
+.b-red{background:#fee2e2;color:#991b1b}
+.b-interview{background:#dbeafe;color:#1e40af;border:1px solid #1e40af}
+.b-interview:hover{background:#1e40af;color:#fff}
+.act-btn{padding:5px 8px;border-radius:5px;font-size:11px;text-decoration:none;margin:1px;display:inline-block;border:1px solid #ccc;background:#fff}
+.act-btn.i-btn{background:#1746a2;color:#fff;border-color:#1746a2;font-weight:bold}
+.link{color:#0b57d0;font-weight:600;text-decoration:none;font-size:11px}
+.link:hover{text-decoration:underline}
+.profile-img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #1746a2}
+.avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:13px}
+</style>
+</head>
+<body>
+<div class="header">
+<div>
+<h2 style="margin:0">{{ company.company_name }} - {{ company.job_role }} / 500pa | Min: {{ company.min_percentage }}%</h2>
+<p style="margin:2px 0 0 0;font-size:13px;opacity:.8">Package: {{ company.package }} | Eligibility Need: {{ company.min_percentage }}% | Drive: {{ company.drive_date }} | Location: {{ company.location }}</p>
+</div>
+<div><a class="btn" href="/college-home/">← Back to Dashboard</a></div>
+</div>
+
+<div class="container">
+<div class="box">
+<b>Company Details</b><br>
+Company: {{ company.company_name }} | Role: {{ company.job_role }} | Package: {{ company.package }} | Eligibility Need: {{ company.min_percentage }}% | Drive Date: {{ company.drive_date }} | Location: {{ company.location }}<br><br>
+<b>Applied Students ({{ applications|length }})</b><br><br>
+<!-- ===== CONFIRMED LIST BUTTON + COUNTS ===== -->
+<a href="/confirmed-list/{{ company.id }}/" class="confirmed-btn">✅ Confirmed / ❌ Declined / ⏳ Pending - View List</a>
+</div>
+
+<div class="table-box">
+<table>
+<tr>
+<th>Profile / Name</th>
+<th>Contact</th>
+<th>Academics</th>
+<th>Skills & Project</th>
+<th>Eligibility Check</th>
+<th>Status</th>
+<th>Confirm Status</th>
+<th>Action</th>
+</tr>
+{% for app in applications %}
+<tr>
+<!-- 1. PHOTO FIX - NO ERROR NOW -->
+<td>
+<div style="display:flex;gap:8px;align-items:center">
+{% if app.student.photo %}
+<img src="{{ app.student.photo.url }}" class="profile-img">
+{% else %}
+{% if forloop.counter0|divisibleby:2 %}
+<div class="avatar" style="background:#3b82f6">{{ app.student.full_name|slice:":2"|upper }}</div>
+{% else %}
+<div class="avatar" style="background:#7c3aed">{{ app.student.full_name|slice:":2"|upper }}</div>
+{% endif %}
+{% endif %}
+<div>
+<b>{{ app.student.full_name }}</b><br>
+<small>{{ app.student.course }}</small>
+</div>
+</div>
+</td>
+
+<td>
+<small>{{ app.student.email }}<br>{{ app.student.mobile }}</small><br>
+<a class="link" href="/college-chat/{{ app.student.id }}/">Chat</a>
+</td>
+
+<td>
+<small>
+10th: {{ app.student.academicdetails.tenth_per }}% ({{ app.student.academicdetails.passing_year_10 }})<br>
+12th: {{ app.student.academicdetails.twelfth_per }}% ({{ app.student.academicdetails.passing_year_12 }})<br>
+Grad: <b>{{ app.student.academicdetails.graduation_per }}%</b> ({{ app.student.academicdetails.graduation_year }})
+</small>
+</td>
+
+<!-- 2. RESUME + PROJECT FILE BOTH -->
+<td>
+<small>
+Skills: {{ app.student.academicdetails.skills }}<br>
+Project: {{ app.student.academicdetails.project_title }}<br>
+{{ app.student.academicdetails.project_desc|truncatechars:70 }}<br><br>
+
+{% if app.student.academicdetails.resume %}
+<a class="link" href="{{ app.student.academicdetails.resume.url }}" target="_blank">📄 View Resume</a><br>
+{% else %}
+<span style="color:#999;font-size:11px">No Resume</span><br>
+{% endif %}
+
+{% if app.student.academicdetails.project_file %}
+<a class="link" href="{{ app.student.academicdetails.project_file.url }}" target="_blank">📁 View Project File</a>
+{% else %}
+<span style="color:#999;font-size:11px">No Project File</span>
+{% endif %}
+</small>
+</td>
+
+<td>
+{% if app.student.get_grad_percent >= company.min_percentage %}
+<span class="badge b-green">Eligible<br>{{ app.student.get_grad_percent }}% >= {{ company.min_percentage }}%</span>
+{% else %}
+<span class="badge b-orange">Not Eligible<br>{{ app.student.get_grad_percent }}% < {{ company.min_percentage }}%</span>
+{% endif %}
+</td>
+
+<td>
+{% if app.status == 'Interview' %}
+<a href="/college-interview-detail/{{ app.id }}/" class="badge b-interview">Interview<br>Click to View</a>
+{% elif app.status == 'Selected' %}
+<span class="badge b-green">{{ app.status }}</span>
+{% elif app.status == 'Shortlisted' %}
+<span class="badge b-blue">{{ app.status }}</span>
+{% else %}
+<span class="badge b-orange">{{ app.status }}</span>
+{% endif %}
+</td>
+
+<td>
+{% if app.interview_schedule.is_confirmed %}
+<span class="badge b-green">✅ Confirmed</span>
+{% elif app.interview_schedule.is_declined %}
+<span class="badge b-red">❌ Declined</span>
+{% elif app.status == 'Interview' %}
+<span class="badge b-orange">⏳ Pending</span>
+{% else %}
+<span style="color:#999">-</span>
+{% endif %}
+</td>
+
+<td>
+<a class="act-btn" href="/update-status/{{ app.id }}/Shortlisted/">Shortlist</a><br>
+<a class="act-btn i-btn" href="/schedule-interview/{{ app.id }}/">Interview</a><br>
+<a class="act-btn" href="/update-status/{{ app.id }}/Selected/">Selected</a>
+<a class="act-btn" href="/update-status/{{ app.id }}/Rejected/">Reject</a>
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="8" style="text-align:center;padding:20px">No Applications</td></tr>
+{% endfor %}
+</table>
+</div>
+</div>
+</body>
+</html>

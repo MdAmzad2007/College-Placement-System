@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head><title>Interview Details</title>
+<style>body{background:#f0f4ff;font-family:Segoe UI;padding:20px}
+.card{background:#fff;max-width:600px;margin:30px auto;padding:30px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.1);border-top:5px solid #1746a2}
+h2{color:#1746a2}
+.row{margin:12px 0;font-size:15px}
+.b{font-weight:bold;color:#333}
+.link{background:#1746a2;color:#fff;padding:10px 15px;border-radius:6px;text-decoration:none;display:inline-block;margin-top:10px}
+.confirm-btn{background:#22c55e;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block;margin-top:10px;font-weight:bold}
+.decline-btn{background:#ef4444;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block;margin-top:10px;font-weight:bold;margin-left:10px}
+.confirmed-box{background:#dcfce7;color:#166534;padding:12px;border-radius:6px;margin-top:10px;font-weight:bold;text-align:center}
+.declined-box{background:#fee2e2;color:#991b1b;padding:12px;border-radius:6px;margin-top:10px;font-weight:bold;text-align:center}
+.msg-success{background:#dcfce7;color:#166534;padding:12px;border-radius:6px;margin-bottom:10px;font-weight:bold;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>🎯 Interview Scheduled!</h2>
+
+<!-- ===== MESSAGE BOX ===== -->
+{% if messages %}
+{% for message in messages %}
+<div class="msg-success">{{ message }}</div>
+{% endfor %}
+{% endif %}
+
+<p>Hello <b>{{student.full_name}}</b>,</p>
+<div class="row"><span class="b">Company:</span> {{app.company.company_name}} - {{app.company.job_role}}</div>
+<div class="row"><span class="b">Date:</span> {{schedule.interview_date}}</div>
+<div class="row"><span class="b">Time:</span> {{schedule.interview_time}}</div>
+<div class="row"><span class="b">Venue:</span> {{schedule.venue}}</div>
+<div class="row"><span class="b">Mode:</span> {{schedule.mode}}</div>
+{% if schedule.meeting_link %}
+<div class="row"><span class="b">Meeting Link:</span><br><a class="link" href="{{schedule.meeting_link}}" target="_blank">Join Interview Link</a></div>
+{% endif %}
+<div class="row" style="background:#fff7ed;padding:12px;border-radius:8px"><span class="b">Instructions:</span><br>{{schedule.instructions}}</div>
+<hr>
+{% if schedule.is_confirmed %}
+<div class="confirmed-box">✅ Confirmed - You will attend the interview</div>
+{% elif schedule.is_declined %}
+<div class="declined-box">❌ Declined - You have declined the interview</div>
+{% else %}
+<a href="/confirm-interview/{{app.id}}/" class="confirm-btn" onclick="return confirm('Do you want to confirm your attendance for the interview?')">✅ Confirm Interview</a>
+<a href="/decline-interview/{{app.id}}/" class="decline-btn" onclick="return confirm('Are you sure you want to decline this interview?')">❌ Decline</a>
+{% endif %}
+<br><br>
+<a href="/home/">← Back to Home</a>
+</div>
+</body>
+</html>

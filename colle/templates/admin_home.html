@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<style>
+body{font-family:Poppins,Arial; background:#f2f5f9; margin:0}
+.nav{background:#0b57d0; color:#fff; padding:12px 15px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px}
+.nav a{color:#fff; text-decoration:none; font-weight:600; font-size:13px}
+.container{padding:15px; max-width:1200px; margin:auto}
+.filter-box{background:#fff; padding:12px; border-radius:8px; display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; box-shadow:0 2px 5px rgba(0,0,0,0.05)}
+.filter-box input{flex:1; min-width:220px; padding:8px 12px; border:1px solid #ccc; border-radius:6px}
+.f-btn{background:#0b57d0; color:#fff; border:none; padding:8px 18px; border-radius:6px; cursor:pointer; font-weight:bold}
+.r-btn{background:#eee; color:#333; padding:8px 18px; border-radius:6px; text-decoration:none; font-size:14px}
+.table-box{background:#fff; border-radius:8px; overflow:auto; box-shadow:0 2px 5px rgba(0,0,0,0.05)}
+table{width:100%; border-collapse:collapse; background:#fff}
+th{background:#0b57d0; color:#fff; padding:10px; font-size:13px; text-align:left}
+td{padding:8px 10px; border-top:1px solid #ddd; font-size:13px; vertical-align:middle}
+.btn{padding:5px 12px; border-radius:15px; text-decoration:none; color:#fff; font-size:12px; font-weight:600; display:inline-block; margin:2px}
+.green{background:#28a745}.red{background:#dc3545}.blue{background:#0b57d0}.orange{background:#fd7e14}
+.badge{padding:4px 10px; border-radius:12px; font-size:11px; font-weight:600; display:inline-block}
+.badge-green{background:#d4edda; color:#155724}
+.badge-red{background:#f8d7da; color:#721c24}
+.badge-blue{background:#dbeafe; color:#1e40af}
+.doc-link{color:#0b57d0; font-weight:600; text-decoration:none; font-size:12px; display:block; margin:2px 0}
+.profile-img{width:36px; height:36px; border-radius:50%; object-fit:cover}
+.msg{padding:12px; background:#d4edda; color:#155724; text-align:center; margin:10px 15px; border-radius:8px; font-weight:bold}
+.pagination{text-align:center; margin:18px 0}
+.pagination a,.pagination span{margin:0 4px; padding:7px 12px; background:#fff; border-radius:5px; text-decoration:none; color:#0b57d0; font-size:13px; border:1px solid #ddd}
+</style>
+</head>
+<body>
+<div class="nav">
+  <div><b>Admin Panel - Total Students: {{total}}</b></div>
+  <div>
+    <a href="/college-home/">College Panel</a> |
+    <a href="/admin-logout/">Logout</a>
+  </div>
+</div>
+
+{% if messages %}
+  {% for m in messages %}
+  <div class="msg">{{m}}</div>
+  {% endfor %}
+{% endif %}
+
+<div class="container">
+
+<form method="get" class="filter-box">
+<input type="text" name="q" value="{{ q }}" placeholder="Search by name / email / course...">
+<button class="f-btn" type="submit">Search</button>
+<a class="r-btn" href="/admin-dashboard/">Reset</a>
+</form>
+
+<div class="table-box">
+<table>
+<tr>
+  <th>ID</th>
+  <th>Student</th>
+  <th>Email</th>
+  <th>Course</th>
+  <th>Mobile</th>
+  <th>Documents</th>
+  <th>Status</th>
+  <th>Verify</th>
+  <th>Action</th>
+</tr>
+{% for s in students %}
+<tr>
+  <td>{{s.id}}</td>
+  <td>
+    <div style="display:flex;gap:8px;align-items:center;">
+      {% if s.photo %}<img src="{{s.photo.url}}" class="profile-img">{% endif %}
+      <b>{{s.full_name}}</b>
+    </div>
+  </td>
+  <td>{{s.email}}</td>
+  <td>{{s.course}}</td>
+  <td>{{s.mobile}}</td>
+  <td>
+    {% if s.photo %}<a class="doc-link" href="{{s.photo.url}}" target="_blank">Photo</a>{% endif %}
+    {% if s.academicdetails.resume %}<a class="doc-link" href="{{s.academicdetails.resume.url}}" target="_blank">Resume</a>{% endif %}
+    {% if s.academicdetails.project_file %}<a class="doc-link" href="{{s.academicdetails.project_file.url}}" target="_blank">Project File</a>{% endif %}
+    {% if not s.photo and not s.academicdetails.resume and not s.academicdetails.project_file %}<span style="color:#999;">No Docs</span>{% endif %}
+  </td>
+  <td>
+    {% if s.is_active %}
+      <span class="badge badge-green">Active</span>
+    {% else %}
+      <span class="badge badge-red">Inactive</span>
+    {% endif %}
+    <br>
+    {% if s.is_document_verified %}
+      <span class="badge badge-blue" style="margin-top:4px;">Verified</span>
+    {% else %}
+      <span class="badge badge-red" style="margin-top:4px;">Not Verified</span>
+    {% endif %}
+  </td>
+  <td>
+    {% if s.is_document_verified %}
+      <span style="color:#28a745;font-weight:bold;font-size:12px;">Done</span>
+    {% else %}
+      <a href="/verify-document/{{s.id}}/" class="btn orange">Verify Docs</a>
+    {% endif %}
+  </td>
+  <td>
+    {% if s.is_active %}
+      <a href="/toggle-student/{{s.id}}/" class="btn red">Make Inactive</a>
+    {% else %}
+      <a href="/toggle-student/{{s.id}}/" class="btn green">Make Active</a>
+    {% endif %}
+  </td>
+</tr>
+{% empty %}
+<tr><td colspan="9" style="text-align:center;padding:20px;">No Students Found</td></tr>
+{% endfor %}
+</table>
+</div>
+
+{% if students.has_other_pages %}
+<div class="pagination">
+{% if students.has_previous %}<a href="?page={{students.previous_page_number}}{% if q %}&q={{q}}{% endif %}">Previous</a>{% endif %}
+<span>Page {{students.number}} of {{students.paginator.num_pages}}</span>
+{% if students.has_next %}<a href="?page={{students.next_page_number}}{% if q %}&q={{q}}{% endif %}">Next</a>{% endif %}
+</div>
+{% endif %}
+
+</div>
+</body>
+</html>

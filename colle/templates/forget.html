@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Forget Password</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#0b57d0,#6ec1ff);font-family:Poppins;margin:0}
+.card{width:400px;background:#fff;border-radius:15px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.input{width:100%;padding:10px;margin:6px 0 12px;border:1.5px solid #ccc;border-radius:8px;box-sizing:border-box}
+.btn{width:100%;padding:11px;background:#0b57d0;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer}
+.btn-green{background:#198754}
+.msg{padding:8px;text-align:center;font-weight:600;border-radius:5px;margin-bottom:10px}
+.error{background:#ffe0e0;color:red}
+.success{background:#d4edda;color:green}
+.note{font-size:13px;color:#666;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<h3 style="text-align:center;color:#0b57d0">Forget Password</h3>
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="msg {% if 'error' in message.tags %}error{% else %}success{% endif %}">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+<form method="POST" action="/forget/">
+{% csrf_token %}
+
+<label>Mobile Number</label>
+<input class="input" type="text" name="mobile" placeholder="Enter your mobile number" required>
+
+<label>New Password</label>
+<input class="input" type="password" name="new_password" placeholder="Enter New Password (min 6 characters)" required>
+
+<label>Confirm Password</label>
+<input class="input" type="password" name="confirm_password" placeholder="Confirm New Password" required>
+
+<button class="btn btn-green" type="submit">Reset Password</button>
+</form>
+
+<p class="note">Password will be updated only if the mobile number matches our database.</p>
+
+<div style="text-align:center;margin-top:15px">
+  <a href="/" style="color:#0b57d0;text-decoration:none;">Back to Login</a>
+</div>
+</div>
+</body>
+</html>

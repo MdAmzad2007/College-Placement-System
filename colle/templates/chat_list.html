@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat List</title>
+<style>
+body{font-family:Poppins;background:#f2f5f9;margin:0}
+.nav{background:#0b57d0;color:#fff;padding:12px 15px}
+.box{background:#fff;margin:15px;padding:15px;border-radius:10px}
+.item{border:1px solid #eee;padding:12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.btn{padding:6px 14px;border-radius:20px;background:#0b57d0;color:#fff;text-decoration:none;font-size:12px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="nav"><a href="/home/" style="color:#fff;text-decoration:none">← Back to Home</a> | My Chats</div>
+<div class="box">
+<h3 style="margin-top:0;color:#0b57d0">Your Companies Chat</h3>
+{% for app in applications %}
+<div class="item">
+<div>
+<b>{{app.company.company_name}} - {{app.company.job_role}}</b><br>
+<small>Status: {{app.status}} | Package: {{app.company.package}}</small>
+</div>
+<a href="/chat/{{app.company.id}}/" class="btn">Open Chat</a>
+</div>
+{% empty %}
+<p>No Applications Yet. Pehle kisi company me Apply karo.</p>
+{% endfor %}
+</div>
+</body>
+</html>
